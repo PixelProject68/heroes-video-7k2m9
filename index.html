@@ -578,14 +578,16 @@ ul{list-style:none}
 .sc-none,.no-text .sc-text,.no-text .led{opacity:0}
 .no-text .sc-none{opacity:1}
 .no-text .led{visibility:hidden}
+.no-text .first-t{opacity:0!important;visibility:hidden!important}
+.sw .first-t{transition:opacity .3s,visibility .3s}
 @media (min-width:768px){.led,.sc-text,.sc-none{transition:opacity .3s,visibility .3s}}
 @media (max-width:767px){
 .mob{position:relative}
 .vsw button{height:44px;border-radius:22px}
-.no-text .m-first{height:612px}
-.no-text .m-first .first-t{top:408px}
-.no-text .m-first .btn{top:476px!important}
-.no-text .first-adr{top:540px}
+.sw .first-t{transition:none}
+.no-text .m-first{height:544px}
+.no-text .m-first .btn{top:408px!important}
+.no-text .first-adr{top:472px}
 }
 html.mo{scroll-behavior:auto}
 html.lenis,html.lenis body{height:auto}
@@ -1013,7 +1015,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 <script>(function(){
 var root=document.documentElement,btns=[].slice.call(document.querySelectorAll('.vsw button'));
 btns.forEach(function(b,i){b.addEventListener('click',function(){
-  root.classList.toggle('no-text',i===1);
+  root.classList.add('sw');root.classList.toggle('no-text',i===1);
   btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
   if(window.ScrollTrigger)ScrollTrigger.refresh();
 });});
