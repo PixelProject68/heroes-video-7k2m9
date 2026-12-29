@@ -138,7 +138,7 @@ ul{list-style:none}
 .pph{width:342px;height:392px;flex:none;position:relative;overflow:hidden}
 .pph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .pcard b{margin-top:16px;font-weight:700;font-size:28px;line-height:28px;letter-spacing:-.02em;text-align:center}
-.pcard i{font-style:normal;margin-top:16px;padding:0 16px;font-size:24px;line-height:28px;letter-spacing:-.02em;color:#767676;text-align:center;width:100%}
+.pcard i{font-style:normal;margin-top:16px;padding:0 16px;font-size:24px;line-height:28px;letter-spacing:-.02em;color:var(--grey);text-align:center;width:100%}
 .pcard .price{margin-top:auto}
 .d-gal-link{display:flex;align-items:center;gap:8px;font-size:16px;line-height:24px;color:var(--y)}
 .d-gal-in{position:relative;width:2237px;height:620px}
@@ -224,7 +224,7 @@ ul{list-style:none}
 .m-prods .pcard{width:auto;height:322px;padding-bottom:16px;border-radius:24px}
 .m-prods .pph{width:100%;height:194px}
 .m-prods .pcard b{margin-top:8px;font-size:16px;line-height:20px;letter-spacing:0;padding:0 8px}
-.m-prods .pcard i{margin-top:4px;padding:0 8px;font-size:12px;line-height:16px;letter-spacing:.01em}
+.m-prods .pcard i{margin-top:4px;padding:0 8px;font-size:12px;line-height:16px;letter-spacing:.01em;color:#767676}
 .m-prods .price{justify-content:center}
 .m-gallery{padding-bottom:64px}
 .m-gal{display:flex;gap:12px;padding:0 20px;margin-top:24px;scroll-snap-type:x mandatory;scroll-padding:0 20px}
@@ -602,7 +602,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 </div>
 <script>
 fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
-  if(t&&t!=='v291813'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+  if(t&&t!=='v291818'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
 function heroW(w){
   var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
   function on(){return v.classList.contains('on');}
