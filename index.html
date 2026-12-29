@@ -60,7 +60,7 @@ ul{list-style:none}
 .d-events{height:1432px;background:var(--y)}
 .d-kitchen{height:1080px;background:var(--y);overflow:hidden}
 .d-team{height:1184px;background:#fff;overflow:hidden}
-.d-merch{height:1464px;background:#fff}
+.d-merch{height:1576px;background:#fff}
 .d-gallery{height:960px;background:#000;overflow:hidden}
 .d-foot{height:576px;background:#000}
 .eyebrow{font-weight:700;font-size:24px;line-height:24px;letter-spacing:-.02em;white-space:nowrap}
@@ -138,6 +138,7 @@ ul{list-style:none}
 .pph{width:342px;height:392px;flex:none;position:relative;overflow:hidden}
 .pph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .pcard b{margin-top:16px;font-weight:700;font-size:28px;line-height:28px;letter-spacing:-.02em;text-align:center}
+.pcard i{font-style:normal;margin-top:16px;padding:0 16px;font-size:24px;line-height:28px;letter-spacing:-.02em;color:#767676;text-align:center;width:100%}
 .pcard .price{margin-top:auto}
 .d-gal-link{display:flex;align-items:center;gap:8px;font-size:16px;line-height:24px;color:var(--y)}
 .d-gal-in{position:relative;width:2237px;height:620px}
@@ -223,6 +224,7 @@ ul{list-style:none}
 .m-prods .pcard{width:auto;height:322px;padding-bottom:16px;border-radius:24px}
 .m-prods .pph{width:100%;height:194px}
 .m-prods .pcard b{margin-top:8px;font-size:16px;line-height:20px;letter-spacing:0;padding:0 8px}
+.m-prods .pcard i{margin-top:4px;padding:0 8px;font-size:12px;line-height:16px;letter-spacing:.01em}
 .m-prods .price{justify-content:center}
 .m-gallery{padding-bottom:64px}
 .m-gal{display:flex;gap:12px;padding:0 20px;margin-top:24px;scroll-snap-type:x mandatory;scroll-padding:0 20px}
@@ -419,7 +421,6 @@ ul{list-style:none}
 .m-prods.ring .pcard{position:relative;width:208px;height:352px;padding-bottom:20px}
 .m-prods.ring .pph{height:216px}
 .m-prods.ring .pph img{-webkit-user-drag:none;pointer-events:none}
-.m-prods.ring .pcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:var(--dm,0);pointer-events:none}
 .m-prods.ring .slot:not(.cur){cursor:pointer}
 .m-merch{padding-bottom:0}
 .m-kitchen{padding-top:0}
@@ -433,8 +434,6 @@ ul{list-style:none}
 .d-prods.ring .slot:not(.cur){cursor:pointer}
 .d-prods.ring .pcard{position:relative}
 .d-prods.ring .pph img{-webkit-user-drag:none;pointer-events:none}
-.d-prods.ring .pcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:var(--dm,0);pointer-events:none}
-@media (hover:hover){.d-prods.ring .slot.cur:hover .pph img{transform:translateY(-12px) scale(1.08) rotate(-4deg)}}
 .pcard{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 -4px 16px rgba(0,0,0,.08),0 12px 24px rgba(0,0,0,.2)}
 .d-heroes{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .d-heroes.drag{cursor:grabbing}
@@ -510,21 +509,11 @@ ul{list-style:none}
 .ev.main.mute{opacity:1;--led:rgba(255,255,255,.24)}
 .ev.main.mute .ev-tm::before{display:none}
 .ev.main.mute .ev-cap,.ev.main.mute .ev-tx{opacity:.48}
-.pcard,.pcard.hot{box-shadow:none;border:4px solid #000}
-.pno{position:absolute;left:16px;top:16px;z-index:2;font-family:var(--hd);font-weight:700;font-size:48px;line-height:40px}
-.pph{width:100%;height:360px;padding:40px 20px 12px}
-.pcard b{margin-top:36px}
-.d-merch>.reveal-r{-webkit-mask-image:linear-gradient(#000 1080px,transparent 1140px);mask-image:linear-gradient(#000 1080px,transparent 1140px)}
-.d-prods.ring{height:696px}
-.d-prods.ring .slot,.d-prods.ring .pcard{height:560px}
-.d-prods.ring .pcard{padding-bottom:16px}
-.m-prods.ring{height:352px}
-.m-prods.ring .slot,.m-prods.ring .pcard{height:312px}
-.m-prods.ring .pcard{border-width:2px;padding-bottom:12px;border-radius:16px}
-.m-prods.ring .pph{height:200px;padding:28px 12px 8px}
-.m-prods .pno{left:12px;top:12px;font-size:28px;line-height:24px}
-.m-prods .pcard b{margin-top:24px}
-.m-prods.ring .price{position:relative;top:2px} 
+.d-prods.ring{-webkit-mask-image:linear-gradient(90deg,transparent 216px,#000 240px,#000 1680px,transparent 1704px);mask-image:linear-gradient(90deg,transparent 216px,#000 240px,#000 1680px,transparent 1704px)} 
+.d-merch>.reveal-r{-webkit-mask-image:linear-gradient(#000 1000px,transparent 1080px);mask-image:linear-gradient(#000 1000px,transparent 1080px)}
+.d-prods.ring .slot{left:240px}
+.d-prods.ring .slot:not(.cur){cursor:grab}
+@media (hover:hover){.d-prods.ring .slot:hover .pph img{transform:translateY(-12px) scale(1.08) rotate(-4deg)}}
 .hcard{cursor:pointer}
 .hslot.edge .hcard{cursor:inherit}
 .hcard b{display:flex;align-items:center;gap:12px}
@@ -613,7 +602,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 </div>
 <script>
 fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
-  if(t&&t!=='v291804'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+  if(t&&t!=='v291813'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
 function heroW(w){
   var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
   function on(){return v.classList.contains('on');}
@@ -757,14 +746,14 @@ function heroW(w){
       <p class="price"><span class="pn">199</span><span class="pc">BYN</span></p>
     </div>
     <div class="a d-prods ring" aria-roledescription="карусель" style="left:0;top:768px;width:1920px">
-      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый<br>приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита<br>ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести<br>алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы<br>всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как<br>наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
     </div>
-    <button type="button" class="carr a" data-step="-1" aria-label="Назад" style="left:80px;top:1068px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M22 14L16 20L22 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button type="button" class="carr a" data-step="1" aria-label="Вперёд" style="left:1800px;top:1068px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M18 14L24 20L18 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="carr a" data-step="-1" aria-label="Назад" style="left:220px;top:1124px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M22 14L16 20L22 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="carr a" data-step="1" aria-label="Вперёд" style="left:1660px;top:1124px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M18 14L24 20L18 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="d-sec d-gallery">
     <div class="a" style="left:0;top:0;width:1920px;height:40px;background:linear-gradient(#fff,rgba(255,255,255,0))"></div>
@@ -920,11 +909,11 @@ function heroW(w){
       <div class="m-promo"><p class="promo-n">ПЛАЩ-полотенце</p><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div>
     </div>
     <div class="m-prods ring" aria-roledescription="карусель">
-      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
     </div>
   </section>
   <section class="m-sec m-dark m-gallery">
@@ -1486,36 +1475,21 @@ window.LED_GRIDS = {"desk": {"cols": 179, "rows": 25, "bits": ["0011111110000001
     window.addEventListener('load', upd);
     btns.forEach(function (b) { b.addEventListener('click', function () { deck.go(deck.index() + +b.getAttribute('data-step')); }); });
   });
-  function cfM(X, z, th, s, P) {
-    var r = th * Math.PI / 180, k = Math.sin(r) / P, c = Math.cos(r), w0 = 1 - z / P, f = function (v) { return +v.toFixed(8); };
-    return 'matrix3d(' + f(s * c) + ',0,0,' + f(s * k) + ',0,' + f(s) + ',0,0,0,0,1,0,' + f(X) + ',0,0,' + f(w0) + ')';
-  }
-  function cfS(T, th, z, u, P) { var r = th * Math.PI / 180; return T * (P - z + u * Math.sin(r)) / P - u * Math.cos(r); }
-  function cfE(X, th, z, u, P) { var r = th * Math.PI / 180; return (X + u * Math.cos(r)) * P / (P - (z - u * Math.sin(r))); }
   $$('.m-prods.ring, .d-prods.ring').forEach(function (box) {
-    var slots = $$('.slot', box), L = slots.length, P = 1400, G, isD = !!box.closest('#desk');
+    var slots = $$('.slot', box), L = slots.length, step = 1, isD = !!box.closest('#desk');
     function Z() { return isD ? zoom : 1; }
     var pos = 0, tgt = 0, vel = 0, raf = 0, last = 0, drag = null, moved = false;
-    function geo() { 
-      var w = slots[0].offsetWidth, s = w / 208, c = [44, -170 * s, 12 * s, 54, -330 * s, 10 * s];
-      P = 1400 * s;
-      var x1 = -cfS(-(w / 2) - c[2], c[0], c[1], w / 2, P), x2 = -cfS(cfE(-x1, c[0], c[1], -w / 2, P) - c[5], c[3], c[4], w / 2, P);
-      G = { X: [0, x1, x2, x2 + (x2 - x1) * 0.8], A: [0, c[0], c[3], c[3] + 6], Z: [0, c[1], c[4], c[4] - 140], D: isD ? [0, 0.2, 0.4, 0.5] : [0, 0.3, 0.6, 0.7], step: x1 };
-    }
-    function off(k, at) { var o = ((k - at) % L + L) % L; return o > L / 2 ? o - L : o; }
+    function geo() { step = slots[0].offsetWidth + (isD ? 24 : 12); }
+    function off(k, at) { var o = ((k - at) % L + L) % L; return o > (isD ? L - 1 : L / 2) ? o - L : o; }
     function draw() {
       slots.forEach(function (el, k) {
-        var o = off(k, pos), a = Math.abs(o), sg = o < 0 ? -1 : 1, i = Math.min(2, Math.floor(a)), t = Math.min(1, a - i);
-        var q = function (V) { return V[i] + (V[i + 1] - V[i]) * t; };
-        var vis = isD ? 2 : 1; 
-        var th = Math.max(-2, Math.min(2, o)) * Math.PI / 2, op = a <= vis ? 1 : Math.max(0, 1 - (a - vis) / 0.5);
-        el.style.transform = cfM(sg * q(G.X), q(G.Z), -sg * q(G.A), 1, P);
+        var o = off(k, pos), out = isD ? Math.max(-o, o - 3, 0) : Math.max(0, Math.abs(o) - 1); 
+        var op = isD ? +(out < 1) : Math.max(0, 1 - out * 2), on = isD ? o > -0.5 && o < 3.5 : Math.abs(o) < 0.5;
+        el.style.transform = 'translate3d(' + (o * step).toFixed(2) + 'px,0,0)';
         el.style.opacity = op.toFixed(3);
-        el.style.zIndex = Math.round(Math.cos(th) * 10) + 10;
-        el.style.setProperty('--dm', q(G.D).toFixed(3));
         el.style.visibility = op < 0.01 ? 'hidden' : '';
-        el.classList.toggle('cur', a < 0.5);
-        el.setAttribute('aria-hidden', a < 0.5 ? 'false' : 'true');
+        el.classList.toggle('cur', on);
+        el.setAttribute('aria-hidden', on ? 'false' : 'true');
       });
     }
     function tick(now) {
@@ -1545,7 +1519,7 @@ window.LED_GRIDS = {"desk": {"cols": 179, "rows": 25, "bits": ["0011111110000001
         if (Math.abs(dx) < 6) return;
         drag.on = moved = true; try { box.setPointerCapture(drag.id); } catch (_) {}
       }
-      pos = drag.p0 - dx / Z() / G.step; tgt = pos;
+      pos = drag.p0 - dx / Z() / step; tgt = pos;
       drag.hx.push([e.clientX, e.timeStamp]); if (drag.hx.length > 5) drag.hx.shift();
       draw();
     });
@@ -1553,7 +1527,7 @@ window.LED_GRIDS = {"desk": {"cols": 179, "rows": 25, "bits": ["0011111110000001
       if (!drag) return;
       var d = drag; drag = null;
       if (!d.on) { kick(); return; }
-      var a = d.hx[0], b = d.hx[d.hx.length - 1], v = b[1] > a[1] ? -(b[0] - a[0]) / (b[1] - a[1]) * 1000 / Z() / G.step : 0; 
+      var a = d.hx[0], b = d.hx[d.hx.length - 1], v = b[1] > a[1] ? -(b[0] - a[0]) / (b[1] - a[1]) * 1000 / Z() / step : 0; 
       vel = v;
       var j = Math.round(pos + v * 0.18);
       tgt = Math.max(Math.round(d.p0) - 3, Math.min(Math.round(d.p0) + 3, j));
@@ -1563,7 +1537,7 @@ window.LED_GRIDS = {"desk": {"cols": 179, "rows": 25, "bits": ["0011111110000001
     box.addEventListener('pointercancel', release);
     box.addEventListener('click', function (e) {
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
-      var sl = e.target.closest('.slot'); if (!sl) return;
+      var sl = e.target.closest('.slot'); if (!sl || isD) return; 
       var o = Math.round(off(slots.indexOf(sl), tgt)); if (o) rot(o);
     }, true);
     var sec = box.closest('[data-sec="merch"]');
