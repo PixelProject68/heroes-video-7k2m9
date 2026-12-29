@@ -138,7 +138,6 @@ ul{list-style:none}
 .pph{width:342px;height:392px;flex:none;position:relative;overflow:hidden}
 .pph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .pcard b{margin-top:16px;font-weight:700;font-size:28px;line-height:28px;letter-spacing:-.02em;text-align:center}
-.pcard i{font-style:normal;margin-top:16px;padding:0 16px;font-size:24px;line-height:28px;letter-spacing:-.02em;color:var(--grey);text-align:center;width:100%}
 .pcard .price{margin-top:auto}
 .d-gal-link{display:flex;align-items:center;gap:8px;font-size:16px;line-height:24px;color:var(--y)}
 .d-gal-in{position:relative;width:2237px;height:620px}
@@ -224,7 +223,6 @@ ul{list-style:none}
 .m-prods .pcard{width:auto;height:322px;padding-bottom:16px;border-radius:24px}
 .m-prods .pph{width:100%;height:194px}
 .m-prods .pcard b{margin-top:8px;font-size:16px;line-height:20px;letter-spacing:0;padding:0 8px}
-.m-prods .pcard i{margin-top:4px;padding:0 8px;font-size:12px;line-height:16px;letter-spacing:.01em;color:#767676}
 .m-prods .price{justify-content:center}
 .m-gallery{padding-bottom:64px}
 .m-gal{display:flex;gap:12px;padding:0 20px;margin-top:24px;scroll-snap-type:x mandatory;scroll-padding:0 20px}
@@ -514,10 +512,8 @@ ul{list-style:none}
 .ev.main.mute .ev-cap,.ev.main.mute .ev-tx{opacity:.48}
 .pcard,.pcard.hot{box-shadow:none;border:4px solid #000}
 .pno{position:absolute;left:16px;top:16px;z-index:2;font-family:var(--hd);font-weight:700;font-size:48px;line-height:40px}
-.pph{width:100%;height:360px;padding:40px 20px 12px}
-.pcard i{position:absolute;left:50%;top:308px;z-index:2;margin:0;padding:8px 16px;width:max-content;max-width:300px;translate:-50% 0;rotate:-4deg;border-radius:8px;background:var(--pink);color:#fff;font-weight:700;font-size:20px;line-height:24px;letter-spacing:-.01em;text-wrap:balance}
-.slot:nth-child(even) .pcard i{background:var(--y);color:#000;rotate:3deg}
-.pcard b{margin-top:36px}
+.pph{width:100%;height:380px;padding:44px 0 0}
+.pcard b{margin-top:16px}
 .d-merch>.reveal-r{-webkit-mask-image:linear-gradient(#000 1080px,transparent 1140px);mask-image:linear-gradient(#000 1080px,transparent 1140px)}
 .d-prods.ring{height:696px}
 .d-prods.ring .slot,.d-prods.ring .pcard{height:560px}
@@ -525,11 +521,9 @@ ul{list-style:none}
 .m-prods.ring{height:352px}
 .m-prods.ring .slot,.m-prods.ring .pcard{height:312px}
 .m-prods.ring .pcard{border-width:2px;padding-bottom:12px;border-radius:16px}
-.m-prods.ring .pph{height:200px;padding:28px 12px 8px}
+.m-prods.ring .pph{height:212px;padding:28px 0 0}
 .m-prods .pno{left:12px;top:12px;font-size:28px;line-height:24px}
-.m-prods .pcard i{top:164px;padding:4px 8px;max-width:152px;color:#fff;font-size:12px;line-height:16px;letter-spacing:0;border-radius:4px}
-.m-prods .slot:nth-child(even) .pcard i{color:#000}
-.m-prods .pcard b{margin-top:24px}
+.m-prods .pcard b{margin-top:12px}
 .m-prods.ring .price{position:relative;top:2px} 
 .hcard{cursor:pointer}
 .hslot.edge .hcard{cursor:inherit}
@@ -619,7 +613,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 </div>
 <script>
 fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
-  if(t&&t!=='v291759'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+  if(t&&t!=='v291801'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
 function heroW(w){
   var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
   function on(){return v.classList.contains('on');}
@@ -763,11 +757,11 @@ function heroW(w){
       <p class="price"><span class="pn">199</span><span class="pc">BYN</span></p>
     </div>
     <div class="a d-prods ring" aria-roledescription="карусель" style="left:0;top:768px;width:1920px">
-      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый<br>приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита<br>ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести<br>алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы<br>всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как<br>наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
     </div>
     <button type="button" class="carr a" data-step="-1" aria-label="Назад" style="left:80px;top:1068px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M22 14L16 20L22 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" class="carr a" data-step="1" aria-label="Вперёд" style="left:1800px;top:1068px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M18 14L24 20L18 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -926,11 +920,11 @@ function heroW(w){
       <div class="m-promo"><p class="promo-n">ПЛАЩ-полотенце</p><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div>
     </div>
     <div class="m-prods ring" aria-roledescription="карусель">
-      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
     </div>
   </section>
   <section class="m-sec m-dark m-gallery">
