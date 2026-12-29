@@ -59,7 +59,7 @@ ul{list-style:none}
 .d-games{height:1088px;background:#000;overflow:hidden}
 .d-events{height:1432px;background:var(--y)}
 .d-kitchen{height:1080px;background:var(--y);overflow:hidden}
-.d-team{height:1184px;background:#fff;overflow:hidden}
+.d-team{height:1184px;background:#fff}
 .d-merch{height:1576px;background:#fff}
 .d-gallery{height:960px;background:#000;overflow:hidden}
 .d-foot{height:576px;background:#000}
@@ -117,7 +117,7 @@ ul{list-style:none}
 .chip.on{background:var(--c);color:#000}
 .d-date{display:flex;align-items:flex-start;gap:12px;font-family:var(--hd);font-weight:700;color:var(--y);letter-spacing:-.01em}
 .d-date .dd,.d-date .dm{font-size:96px;line-height:80px}
-.d-date .dw{font-weight:500;font-size:48px;line-height:40px}
+.d-date .dw{font-weight:500;font-size:48px;line-height:46px}
 .arr{width:40px;height:40px;border-radius:50%;color:var(--y);display:flex;align-items:center;justify-content:center;transition:background-color .15s}
 .arr:hover{background:rgba(255,255,255,.1)}
 .arr:active{background:rgba(255,255,255,.2)}
@@ -602,7 +602,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 </div>
 <script>
 fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
-  if(t&&t!=='v291834'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+  if(t&&t!=='v291908'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
 function heroW(w){
   var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
   function on(){return v.classList.contains('on');}
@@ -718,7 +718,7 @@ function heroW(w){
     <a class="btn btn-80 a" href="#" style="left:240px;top:504px;width:185px">МЕНЮ</a>
   </section>
   <section class="d-sec d-team">
-    <img loading="lazy" class="a" src="img/team-edge.webp" alt="" style="left:0;top:0;width:1920px;height:133px">
+    <img loading="lazy" class="a" src="img/team-edge-2.webp" alt="" style="left:0;top:-244px;width:1920px;height:322px">
     <h2 class="a h168 lh128 c" style="left:0;top:176px;width:1920px">НЕ ВСЕ ГЕРОИ НОСЯТ ПЛАЩИ</h2>
     <img loading="lazy" class="a scr" src="img/team-strings.webp" alt="" style="left:557px;top:267px;width:806px;height:171px">
     <p class="a sub24 c" style="left:484px;top:432px;width:952px">Знакомься, это команда HEROES! Они разные, но объединяет их одно.<br>Они умеют быть собой на полную катушку – и помогают делать это другим.</p>
@@ -881,7 +881,7 @@ function heroW(w){
     </div>
   </section>
   <section class="m-sec m-team">
-    <img loading="lazy" class="a m-edge" src="img/m-team-edge.webp" alt="" style="top:-60px;height:92px">
+    <img loading="lazy" class="a m-edge" src="img/m-team-edge-2.webp" alt="" style="top:-100px;height:132px">
     <div class="m-pad c">
       <h2 class="m-h m-h40">НЕ ВСЕ ГЕРОИ НОСЯТ ПЛАЩИ</h2>
       <div class="m-strings"><img loading="lazy" src="img/team-strings.webp" alt="" class="scr"></div>
