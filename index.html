@@ -603,7 +603,6 @@ html.mo .neon.lit{animation:neon 6s steps(1) infinite}
 html.mo .neon.n2.lit{animation-duration:7.3s;animation-delay:1.2s}
 html.mo-stripe .mega,html.mo-stripe .bolt{animation:none}
 html.mo-stripe .bolts{opacity:0}
-html.mo-pre #d-top>.hero-w,html.mo-pre .m-first-ph,
 html.mo-pre .d-hdr>:not(.d-bars),html.mo-pre #mob>.m-hdr>*,
 html.mo-pre #d-top .btn,html.mo-pre .m-first .btn,html.mo-pre .first-t,html.mo-pre .first-adr,
 html.mo-pre .mega,html.mo-pre .d-stripe .scr,html.mo-pre .d-stripe-t,html.mo-pre .m-stripe-t{opacity:0}
@@ -618,9 +617,34 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
   <button type="button" aria-pressed="true">С надписью</button>
   <button type="button" aria-pressed="false">Без надписи</button>
 </div>
+<script>
+fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
+  if(t&&t!=='v291757'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+function heroW(w){
+  var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
+  function on(){return v.classList.contains('on');}
+  function load(k){if(k>5||a[k-1]||on())return;var i=new Image();i.fetchPriority='high';
+    i.onload=function(){a[k-1]=i;if(k===1){draw();video();}load(k+1);};i.onerror=function(){if(k===1)video();};i.src='hero-'+c.dataset.s+k+'.webp';}
+  function draw(){var i=a[Math.floor(f/20)],q=f%20;if(i)x.drawImage(i,q%4*W,Math.floor(q/4)*H,W,H,0,0,W,H);}
+  function video(){if(!v.getAttribute('src'))v.src=v.dataset.src;go();}
+  function go(){
+    if(!seen||document.hidden){v.pause();return;}
+    if(!begun){begun=true;load(1);setTimeout(video,4000);}
+    if(!v.getAttribute('src')||!v.paused)return;
+    var p=v.play();if(p)p.catch(function(){});
+  }
+  function off(){if(seen&&!document.hidden&&on()){v.classList.remove('on');f=Math.floor(v.currentTime*10)%99;for(var k=0;a[k];)k++;load(k+1);}}
+  setInterval(function(){if(!seen||document.hidden||on()||!a[0])return;var n=0;while(a[n])n++;f=(f+1)%Math.min(n*20,99);draw();},100);
+  v.addEventListener('playing',function(){v.classList.add('on');});
+  v.addEventListener('pause',off);v.addEventListener('waiting',off);v.addEventListener('error',off);
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(w);
+  else{seen=w.offsetWidth>0;go();}
+  document.addEventListener('visibilitychange',go);
+  ['touchend','click','keydown'].forEach(function(t){document.addEventListener(t,go,{passive:true});});
+}</script>
 <div class="desk" id="desk">
   <header class="d-hdr">
-    <a class="d-logo" href="#top" data-go="top" aria-label="HEROES"><img src="img/logo.svg" alt="HEROES" width="157" height="90"></a>
+    <a class="d-logo" href="#top" data-go="top" aria-label="HEROES"><img loading="lazy" src="img/logo.svg" alt="HEROES" width="157" height="90"></a>
     <button class="d-bars-btn" type="button" aria-label="Список баров" aria-expanded="false" data-bars>
       <span class="d-adr"><b>ул. Мира 7 стр. 1</b><span>С 17:00–02:00</span></span>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="#FEDE18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -631,7 +655,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       <a href="#kitchen" data-go="kitchen" style="width:134px">КУХНЯ И БАР</a>
       <a href="#merch" data-go="merch" style="width:77px">МЕРЧ</a>
       <a href="#contacts" data-go="contacts" style="width:119px">КОНТАКТЫ</a>
-      <img class="nav-oval" src="img/oval-nav.svg" alt="" width="125" height="32">
+      <img loading="lazy" class="nav-oval" src="img/oval-nav.svg" alt="" width="125" height="32">
     </nav>
     <div class="d-lang"><span class="on">RU</span><span>EN</span></div>
     <a class="d-phone" href="#">+375333HEROES</a>
@@ -645,7 +669,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
     </div>
   </header>
   <section class="d-sec d-first" id="d-top" data-sec="top">
-    <div class="a hero-w" style="left:0;top:0;width:1920px;height:1080px"><img src="hero-poster.jpg" data-live="hero-d.webp" alt="" loading="lazy"><video data-src="hero.mp4" autoplay muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+    <div class="a hero-w" style="left:0;top:0;width:1920px;height:1080px"><canvas width="768" height="432" data-s="d"></canvas><video data-src="hero.mp4" autoplay muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div><script>heroW(document.currentScript.previousElementSibling)</script>
     <div class="a" style="left:0;top:0;width:1920px;height:260px;background:linear-gradient(#000,rgba(0,0,0,0))"></div>
     <div class="a sc-text" style="left:0;top:448px;width:1920px;height:512px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5) 16%,rgba(0,0,0,.6) 24%,rgba(0,0,0,.84) 50%,#000)"></div>
     <div class="a sc-none" style="left:0;top:560px;width:1920px;height:400px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72) 36%,rgba(0,0,0,.84) 60%,#000)"></div>
@@ -654,18 +678,18 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
     <a class="btn btn-80 a" href="#" data-book style="left:804px;top:764px;width:312px">ЗАБРОНИРОВАТЬ</a>
   </section>
   <section class="d-sec d-stripe">
-    <div class="a bolts" style="left:193px;top:-172px;width:228px;height:291px"><img class="bolt b1" src="img/stripe-bolt-1.webp" alt="" style="left:81.579%;top:5.498%;width:17.544%;height:19.244%"><img class="bolt b2" src="img/stripe-bolt-2.webp" alt="" style="left:49.561%;top:27.835%;width:43.421%;height:13.402%"><img class="bolt b3" src="img/stripe-bolt-3.webp" alt="" style="left:0%;top:54.983%;width:91.228%;height:16.838%"><img class="bolt b4" src="img/stripe-bolt-4.webp" alt="" style="left:60.526%;top:71.134%;width:39.474%;height:28.866%"></div>
-    <img class="a mega" src="img/stripe-man.webp" alt="" style="left:429px;top:-107px;width:519px;height:227px">
-    <img class="a scr" src="img/stripe-arrow.webp" alt="" style="left:948px;top:27px;width:148px;height:66px">
+    <div class="a bolts" style="left:193px;top:-172px;width:228px;height:291px"><img loading="lazy" class="bolt b1" src="img/stripe-bolt-1.webp" alt="" style="left:81.579%;top:5.498%;width:17.544%;height:19.244%"><img loading="lazy" class="bolt b2" src="img/stripe-bolt-2.webp" alt="" style="left:49.561%;top:27.835%;width:43.421%;height:13.402%"><img loading="lazy" class="bolt b3" src="img/stripe-bolt-3.webp" alt="" style="left:0%;top:54.983%;width:91.228%;height:16.838%"><img loading="lazy" class="bolt b4" src="img/stripe-bolt-4.webp" alt="" style="left:60.526%;top:71.134%;width:39.474%;height:28.866%"></div>
+    <img loading="lazy" class="a mega" src="img/stripe-man.webp" alt="" style="left:429px;top:-107px;width:519px;height:227px">
+    <img loading="lazy" class="a scr" src="img/stripe-arrow.webp" alt="" style="left:948px;top:27px;width:148px;height:66px">
     <p class="a d-stripe-t" style="left:1120px;top:32px;width:560px">ПЕРВЫЙ PLAYBAR В БЕЛАРУСИ!!!</p>
   </section>
   <section class="d-sec d-games" id="d-games" data-sec="games">
-    <img class="a" src="img/games-photo.jpg" alt="" style="left:535px;top:64px;width:1500px;height:845px">
-    <img class="a" src="img/games-overlay.webp" alt="" style="left:1295px;top:64px;width:541px;height:284px">
-    <img class="a neon" src="img/games-neon-big.webp" alt="" style="left:1431px;top:93px;width:154px;height:106px">
-    <img class="a neon n2" src="img/games-neon-small.webp" alt="" style="left:1451px;top:112px;width:115px;height:68px">
+    <img loading="lazy" class="a" src="img/games-photo.jpg" alt="" style="left:535px;top:64px;width:1500px;height:845px">
+    <img loading="lazy" class="a" src="img/games-overlay.webp" alt="" style="left:1295px;top:64px;width:541px;height:284px">
+    <img loading="lazy" class="a neon" src="img/games-neon-big.webp" alt="" style="left:1431px;top:93px;width:154px;height:106px">
+    <img loading="lazy" class="a neon n2" src="img/games-neon-small.webp" alt="" style="left:1451px;top:112px;width:115px;height:68px">
     <div class="a" style="left:535px;top:64px;width:240px;height:845px;background:linear-gradient(90deg,#000,rgba(0,0,0,0))"></div>
-    <img class="a scr" src="img/games-play.webp" alt="" style="left:668px;top:220px;width:311px;height:184px">
+    <img loading="lazy" class="a scr" src="img/games-play.webp" alt="" style="left:668px;top:220px;width:311px;height:184px">
     <p class="a eyebrow" style="left:240px;top:216px;color:#FEDE18">ИГРЫ</p>
     <h2 class="a h168" style="left:240px;top:248px;width:426px;color:#FEDE18">NO GAME.<br>NO GLORY</h2>
     <p class="a sub24" style="left:240px;top:592px;width:396px;color:#fff">Докажи, что твоя рука создана<br>не только для стакана!</p>
@@ -676,20 +700,20 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
   </section>
   <section class="d-sec d-events" id="d-events" data-sec="events">
     <div class="a" style="left:0;top:-72px;width:1920px;height:72px;background:linear-gradient(rgba(254,222,24,0),#FEDE18 50%)"></div>
-    <img class="a" src="img/ev-edge.webp" alt="" style="left:0;top:-178px;width:1920px;height:162px">
+    <img loading="lazy" class="a" src="img/ev-edge.webp" alt="" style="left:0;top:-178px;width:1920px;height:162px">
     <div class="a ev-char" style="left:982px;top:-10px;width:760px;height:852px">
-      <img class="a ev-shadow" src="img/ev-shadow.jpg" alt="" style="left:3.9px;top:119.4px;width:752.9px;height:727.9px">
-      <img class="a ev-man" src="img/ev-man.webp" alt="" style="left:0;top:0;width:759px;height:852.5px">
-      <img class="a ev-bubble" src="img/ev-bubble.webp" alt="" style="left:19.3px;top:60.7px;width:500.6px;height:610.4px">
+      <img loading="lazy" class="a ev-shadow" src="img/ev-shadow.jpg" alt="" style="left:3.9px;top:119.4px;width:752.9px;height:727.9px">
+      <img loading="lazy" class="a ev-man" src="img/ev-man.webp" alt="" style="left:0;top:0;width:759px;height:852.5px">
+      <img loading="lazy" class="a ev-bubble" src="img/ev-bubble.webp" alt="" style="left:19.3px;top:60.7px;width:500.6px;height:610.4px">
     </div>
-    <img class="a scr" src="img/ev-bolei.webp" alt="" style="left:495px;top:144px;width:302px;height:181px">
-    <img class="a" src="img/ev-shtrihi.webp" alt="" style="left:811px;top:714px;width:67px;height:50px">
+    <img loading="lazy" class="a scr" src="img/ev-bolei.webp" alt="" style="left:495px;top:144px;width:302px;height:181px">
+    <img loading="lazy" class="a" src="img/ev-shtrihi.webp" alt="" style="left:811px;top:714px;width:67px;height:50px">
     <p class="a eyebrow" style="left:240px;top:120px">СОБЫТИЯ</p>
     <h2 class="a h168" style="left:240px;top:152px;width:492px">ПИВА<br>И ЗРЕЛИЩ!</h2>
     <p class="a sub24" style="left:240px;top:496px">Тако, рёбра, куча соусов и, конечно, драники!<br>Всё, что нужно для идеального вечера.</p>
     <a class="btn btn-80 a" href="#" data-book style="left:240px;top:624px;width:311px">ЗАБРОНИРОВАТЬ</a>
     <div class="a d-panel sched" style="left:192px;top:808px" data-sched="desk">
-      <img class="a" src="img/cal.svg" alt="" style="left:48px;top:48px;width:40px;height:42px">
+      <img loading="lazy" class="a" src="img/cal.svg" alt="" style="left:48px;top:48px;width:40px;height:42px">
       <div class="a chips" style="right:48px;top:48px">
         <button type="button" class="chip on" data-f="all">ВСЕ</button>
         <button type="button" class="chip sp" data-f="sport">СПОРТИВНЫЕ</button>
@@ -703,34 +727,34 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
     </div>
   </section>
   <section class="d-sec d-kitchen" id="d-kitchen" data-sec="kitchen">
-    <img class="a reveal-r" src="img/kitchen-girl.jpg" alt="" style="left:457px;top:119px;width:1463px;height:964px">
-    <img class="a scr" src="img/kitchen-tasty.webp" alt="" style="left:553px;top:319px;width:551px;height:186px">
+    <img loading="lazy" class="a reveal-r" src="img/kitchen-girl.jpg" alt="" style="left:457px;top:119px;width:1463px;height:964px">
+    <img loading="lazy" class="a scr" src="img/kitchen-tasty.webp" alt="" style="left:553px;top:319px;width:551px;height:186px">
     <p class="a eyebrow" style="left:240px;top:120px">КУХНЯ И БАР</p>
     <h2 class="a h168" style="left:240px;top:152px;width:610px">ГЕРОЙСКИЕ ПОРЦИИ</h2>
     <p class="a sub24" style="left:850px;top:152px;width:492px">Тако, рёбра, куча соусов и, конечно, драники! Всё, что нужно для идеального вечера</p>
     <a class="btn btn-80 a" href="#" style="left:240px;top:504px;width:185px">МЕНЮ</a>
   </section>
   <section class="d-sec d-team">
-    <img class="a" src="img/team-edge.webp" alt="" style="left:0;top:0;width:1920px;height:133px">
+    <img loading="lazy" class="a" src="img/team-edge.webp" alt="" style="left:0;top:0;width:1920px;height:133px">
     <h2 class="a h168 lh128 c" style="left:0;top:176px;width:1920px">НЕ ВСЕ ГЕРОИ НОСЯТ ПЛАЩИ</h2>
-    <img class="a scr" src="img/team-strings.webp" alt="" style="left:557px;top:267px;width:806px;height:171px">
+    <img loading="lazy" class="a scr" src="img/team-strings.webp" alt="" style="left:557px;top:267px;width:806px;height:171px">
     <p class="a sub24 c" style="left:484px;top:432px;width:952px">Знакомься, это команда HEROES! Они разные, но объединяет их одно.<br>Они умеют быть собой на полную катушку – и помогают делать это другим.</p>
     <div class="a d-heroes" style="left:0;top:560px;width:1920px;height:624px" aria-roledescription="карусель">
       <div class="d-heroes-in">
-        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-prof.webp" alt="" style="left:0;top:0;width:342px;height:546px"><b>PROFESOR XXL<span class="hplus" aria-hidden="true"></span></b></div>
-        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-lady.webp" alt="" style="left:0;top:0;width:342px;height:536px"><b>LADY HOT SHOT<span class="hplus" aria-hidden="true"></span></b></div>
-        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-pink.webp" alt="" style="left:0;top:0;width:342px;height:536px"><b>PINKPUNISHER<span class="hplus" aria-hidden="true"></span></b></div>
-        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-gmilf.webp" alt="" style="left:0;top:0;width:342px;height:536px"><b>GMILF<span class="hplus" aria-hidden="true"></span></b></div>
-        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-vergin.webp" alt="" style="left:-11px;top:0;width:365px;height:536px"><b>VERGIN MAN<span class="hplus" aria-hidden="true"></span></b></div>
-        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-bad.webp" alt="" style="left:0;top:0;width:452px;height:546px"><b>BAD MAN<span class="hplus" aria-hidden="true"></span></b></div>
+        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-prof.webp" alt="" style="left:0;top:0;width:342px;height:546px"><b>PROFESOR XXL<span class="hplus" aria-hidden="true"></span></b></div>
+        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-lady.webp" alt="" style="left:0;top:0;width:342px;height:536px"><b>LADY HOT SHOT<span class="hplus" aria-hidden="true"></span></b></div>
+        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-pink.webp" alt="" style="left:0;top:0;width:342px;height:536px"><b>PINKPUNISHER<span class="hplus" aria-hidden="true"></span></b></div>
+        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-gmilf.webp" alt="" style="left:0;top:0;width:342px;height:536px"><b>GMILF<span class="hplus" aria-hidden="true"></span></b></div>
+        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-vergin.webp" alt="" style="left:-11px;top:0;width:365px;height:536px"><b>VERGIN MAN<span class="hplus" aria-hidden="true"></span></b></div>
+        <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-bad.webp" alt="" style="left:0;top:0;width:452px;height:546px"><b>BAD MAN<span class="hplus" aria-hidden="true"></span></b></div>
       </div>
     </div>
     <div class="a nohit" style="left:-48px;top:536px;width:344px;height:648px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))"></div>
     <div class="a nohit" style="left:1640px;top:536px;width:344px;height:648px;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))"></div>
   </section>
   <section class="d-sec d-merch" id="d-merch" data-sec="merch">
-    <img class="a reveal-r" src="img/merch-man.jpg" alt="" style="left:934px;top:133px;width:897px;height:1347px">
-    <img class="a scr otd" src="img/merch-otdelno.webp" alt="" style="left:760px;top:241px;width:312px;height:295px">
+    <img loading="lazy" class="a reveal-r" src="img/merch-man.jpg" alt="" style="left:934px;top:133px;width:897px;height:1347px">
+    <img loading="lazy" class="a scr otd" src="img/merch-otdelno.webp" alt="" style="left:760px;top:241px;width:312px;height:295px">
     <p class="a eyebrow" style="left:240px;top:120px">ГЕРОЙСКИЙ МЕРЧ</p>
     <h2 class="a h168" style="left:240px;top:152px;width:610px">СУПЕРСИЛА ПРОДАЁТСЯ</h2>
     <p class="a sub24" style="left:240px;top:496px;width:464px">Хочешь прочувствовать настроение<br>HEROES? Приобретай наш мерч<br>и становись частью шайки супергероев!</p>
@@ -739,27 +763,27 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       <p class="price"><span class="pn">199</span><span class="pc">BYN</span></p>
     </div>
     <div class="a d-prods ring" aria-roledescription="карусель" style="left:0;top:768px;width:1920px">
-      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый<br>приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита<br>ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести<br>алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы<br>всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как<br>наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый<br>приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита<br>ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести<br>алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы<br>всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как<br>наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
     </div>
     <button type="button" class="carr a" data-step="-1" aria-label="Назад" style="left:80px;top:1068px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M22 14L16 20L22 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" class="carr a" data-step="1" aria-label="Вперёд" style="left:1800px;top:1068px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M18 14L24 20L18 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="d-sec d-gallery">
     <div class="a" style="left:0;top:0;width:1920px;height:40px;background:linear-gradient(#fff,rgba(255,255,255,0))"></div>
-    <img class="a" src="img/gal-edge.webp" alt="" style="left:0;top:0;width:1920px;height:143px">
+    <img loading="lazy" class="a" src="img/gal-edge.webp" alt="" style="left:0;top:0;width:1920px;height:143px">
     <h2 class="a h96" style="left:240px;top:144px;color:#FEDE18">СТЫДНО, ЧТО ХОЧЕТСЯ ПОВТОРИТЬ</h2>
     <a class="a d-gal-link" href="#" style="right:240px;top:216px">Перейти в галерею<svg width="12" height="24" viewBox="0 0 12 24"><path d="M3 7L8 12L3 17" fill="none" stroke="#FEDE18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="a d-gal scroller" style="left:0;top:296px;width:1920px;height:620px">
       <div class="d-gal-in">
-        <img src="img/gal-1.jpg" alt="" style="left:2px;width:412px;height:618px;z-index:4">
-        <img src="img/gal-2.jpg" alt="" style="left:394px;top:7px;width:492px;height:614px;z-index:5">
-        <img src="img/gal-3.jpg" alt="" style="left:544px;top:7px;width:767px;height:615px;z-index:2">
-        <img src="img/gal-4.jpg" alt="" style="left:1136px;top:6px;width:620px;height:613px;z-index:1">
-        <img src="img/gal-5.jpg" alt="" style="left:1746px;top:6px;width:491px;height:614px;z-index:3">
+        <img loading="lazy" src="img/gal-1.jpg" alt="" style="left:2px;width:412px;height:618px;z-index:4">
+        <img loading="lazy" src="img/gal-2.jpg" alt="" style="left:394px;top:7px;width:492px;height:614px;z-index:5">
+        <img loading="lazy" src="img/gal-3.jpg" alt="" style="left:544px;top:7px;width:767px;height:615px;z-index:2">
+        <img loading="lazy" src="img/gal-4.jpg" alt="" style="left:1136px;top:6px;width:620px;height:613px;z-index:1">
+        <img loading="lazy" src="img/gal-5.jpg" alt="" style="left:1746px;top:6px;width:491px;height:614px;z-index:3">
       </div>
     </div>
     <div class="a nohit gal-edge-l" style="left:-48px;top:296px;width:520px;height:620px;background:linear-gradient(90deg,#000,rgba(0,0,0,0))"></div>
@@ -772,7 +796,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       <p class="ft">КОНТАКТЫ</p>
       <p class="fadr">ТРК Minsk City Mall, г.&nbsp;Минск, ул.&nbsp;Толстого,&nbsp;1.</p>
       <a class="fphone" href="#">+375333HEROES</a>
-      <div class="fsoc"><a href="#" aria-label="Instagram"><img src="img/insta.svg" alt="" width="28" height="28"></a><a href="#" aria-label="Telegram"><img src="img/tg.svg" alt="" width="26" height="23"></a></div>
+      <div class="fsoc"><a href="#" aria-label="Instagram"><img loading="lazy" src="img/insta.svg" alt="" width="28" height="28"></a><a href="#" aria-label="Telegram"><img loading="lazy" src="img/tg.svg" alt="" width="26" height="23"></a></div>
     </div>
     <div class="a fcol" style="left:484px;top:168px">
       <p class="ft">У НАС ЕСТЬ ВСЁ</p>
@@ -788,24 +812,24 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       <a href="#">Политика конфиденциальности</a><a href="#">Условия использования</a><a href="#">Правила посещения бара</a>
       <p class="fcopy">© 2026 HEROES.<br>Все права защищены.</p>
     </div>
-    <img class="a scr" src="img/geroyami.webp" alt="" style="left:972px;top:345px;width:159px;height:60px">
+    <img loading="lazy" class="a scr" src="img/geroyami.webp" alt="" style="left:972px;top:345px;width:159px;height:60px">
     <p class="a scr dare" style="left:1240px;top:-12px;width:420px">НЕ НАЖИМАЙ.<br>ТЫ ЖЕ ВЗРОСЛЫЙ.</p>
     <button type="button" class="redbtn a" data-play style="left:1338px;top:155px;width:224px;height:292px" aria-label="Красная кнопка">
       <span class="rglow" style="left:16px;top:272px;width:192px;height:24px"></span>
-      <img src="img/red-btn.webp" alt="" style="left:0;top:4px;width:223px;height:281px">
+      <img loading="lazy" src="img/red-btn.webp" alt="" style="left:0;top:4px;width:223px;height:281px">
     </button>
-    <img class="a" src="img/foot-arrow.webp" alt="" style="left:1580px;top:92px;width:100.8px;height:160.7px">
-    <img class="a" src="img/foot-sparks.webp" alt="" style="left:1271px;top:378px;width:109px;height:106px">
+    <img loading="lazy" class="a" src="img/foot-arrow.webp" alt="" style="left:1580px;top:92px;width:100.8px;height:160.7px">
+    <img loading="lazy" class="a" src="img/foot-sparks.webp" alt="" style="left:1271px;top:378px;width:109px;height:106px">
   </footer>
 </div>
 <div class="mob" id="mob">
   <header class="m-hdr">
     <div class="m-lang"><span class="on">RU</span><span>EN</span></div>
-    <a class="m-logo" href="#top" data-go="top" aria-label="HEROES"><img src="img/logo.svg" alt="HEROES"></a>
+    <a class="m-logo" href="#top" data-go="top" aria-label="HEROES"><img loading="lazy" src="img/logo.svg" alt="HEROES"></a>
     <button type="button" class="m-burger" aria-label="Меню" data-menu-open><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20" stroke="#FEDE18" stroke-width="2" stroke-linecap="round"/></svg></button>
   </header>
   <section class="m-sec m-first" data-sec="top">
-    <div class="a hero-w m-first-ph"><img src="hero-m.webp" data-live="hero-m.webp" alt="" loading="lazy"><video data-src="hero-m.mp4" autoplay muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+    <div class="a hero-w m-first-ph"><canvas width="480" height="432" data-s="m"></canvas><video data-src="hero-m.mp4" autoplay muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div><script>heroW(document.currentScript.previousElementSibling)</script>
     <div class="a" style="left:0;right:0;top:0;height:120px;background:linear-gradient(#000 40px,rgba(0,0,0,.86) 56px,rgba(0,0,0,.5) 84px,rgba(0,0,0,0) 120px)"></div>
     <div class="a" style="left:0;right:0;top:320px;height:112px;background:linear-gradient(rgba(0,0,0,0),#000)"></div>
     <div class="led a m-led" data-led="mob"></div>
@@ -814,8 +838,8 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
     <p class="a first-adr"><b>ул. Мира 7 стр. 1</b><span>С 17:00–02:00</span></p>
   </section>
   <section class="m-sec m-stripe">
-    <div class="a bolts" style="left:calc(50% - 31px);top:-48px;width:84px;height:108px"><img class="bolt b1" src="img/stripe-bolt-1.webp" alt="" style="left:81.579%;top:5.498%;width:17.544%;height:19.244%"><img class="bolt b2" src="img/stripe-bolt-2.webp" alt="" style="left:49.561%;top:27.835%;width:43.421%;height:13.402%"><img class="bolt b3" src="img/stripe-bolt-3.webp" alt="" style="left:0%;top:54.983%;width:91.228%;height:16.838%"><img class="bolt b4" src="img/stripe-bolt-4.webp" alt="" style="left:60.526%;top:71.134%;width:39.474%;height:28.866%"></div>
-    <img class="a mega" src="img/stripe-man.webp" alt="" style="left:calc(50% + 17px);top:-18px;width:206px;height:90px">
+    <div class="a bolts" style="left:calc(50% - 31px);top:-48px;width:84px;height:108px"><img loading="lazy" class="bolt b1" src="img/stripe-bolt-1.webp" alt="" style="left:81.579%;top:5.498%;width:17.544%;height:19.244%"><img loading="lazy" class="bolt b2" src="img/stripe-bolt-2.webp" alt="" style="left:49.561%;top:27.835%;width:43.421%;height:13.402%"><img loading="lazy" class="bolt b3" src="img/stripe-bolt-3.webp" alt="" style="left:0%;top:54.983%;width:91.228%;height:16.838%"><img loading="lazy" class="bolt b4" src="img/stripe-bolt-4.webp" alt="" style="left:60.526%;top:71.134%;width:39.474%;height:28.866%"></div>
+    <img loading="lazy" class="a mega" src="img/stripe-man.webp" alt="" style="left:calc(50% + 17px);top:-18px;width:206px;height:90px">
     <p class="m-stripe-t">ПЕРВЫЙ PLAYBAR В&nbsp;БЕЛАРУСИ!!!</p>
   </section>
   <section class="m-sec m-dark" data-sec="games">
@@ -825,19 +849,19 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       <p class="m-sub" style="color:#fff">Докажи, что твоя рука создана не только для стакана!</p>
     </div>
     <div class="m-games-ph">
-      <img src="img/games-photo.jpg" alt="" class="ph">
-      <img src="img/games-overlay.webp" alt="" style="left:50.77%;top:0;width:36.15%">
-      <img src="img/games-neon-big.webp" alt="" class="neon" style="left:59.74%;top:3.64%;width:10.26%">
-      <img src="img/games-neon-small.webp" alt="" class="neon n2" style="left:61.03%;top:5.45%;width:7.69%">
-      <img src="img/games-play.webp" alt="" class="scr" style="left:3.08%;top:3.64%;width:40%">
+      <img loading="lazy" src="img/games-photo.jpg" alt="" class="ph">
+      <img loading="lazy" src="img/games-overlay.webp" alt="" style="left:50.77%;top:0;width:36.15%">
+      <img loading="lazy" src="img/games-neon-big.webp" alt="" class="neon" style="left:59.74%;top:3.64%;width:10.26%">
+      <img loading="lazy" src="img/games-neon-small.webp" alt="" class="neon n2" style="left:61.03%;top:5.45%;width:7.69%">
+      <img loading="lazy" src="img/games-play.webp" alt="" class="scr" style="left:3.08%;top:3.64%;width:40%">
     </div>
     <ul class="m-tabs tags" aria-label="Игры"><li class="tag">КИКЕР</li><li class="tag">ШАФЛБОРД</li><li class="tag">БИЛЬЯРД</li><li class="tag">ДАРТС</li><li class="tag">БИРПОНГ</li><li class="tag">САБСОКЕР</li><li class="tag">АРКАДНЫЕ ИГРЫ</li></ul>
     <div class="m-btnrow"><a class="btn btn-48" href="#" data-book>ЗАБРОНИРОВАТЬ</a></div>
   </section>
   <section class="m-sec m-yellow m-events" data-sec="events">
     <div class="a" style="left:0;right:0;top:-32px;height:32px;background:linear-gradient(rgba(254,222,24,0),#FEDE18 50%)"></div>
-    <img class="a m-edge" src="img/m-ev-edge.webp" alt="" style="top:-72px;height:66px">
-    <img class="a scr" src="img/ev-bolei.webp" alt="" style="left:calc(50% + 48px);top:0;width:120px;height:72px">
+    <img loading="lazy" class="a m-edge" src="img/m-ev-edge.webp" alt="" style="top:-72px;height:66px">
+    <img loading="lazy" class="a scr" src="img/ev-bolei.webp" alt="" style="left:calc(50% + 48px);top:0;width:120px;height:72px">
     <div class="m-pad">
       <p class="m-eye">СОБЫТИЯ</p>
       <h2 class="m-h">ПИВА И ЗРЕЛИЩ!</h2>
@@ -845,10 +869,10 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
     </div>
         <div class="m-btnrow"><a class="btn btn-48" href="#" data-book>ЗАБРОНИРОВАТЬ</a></div>
     <div class="m-evchar ev-char">
-      <img class="a ev-shadow" src="img/ev-shadow.jpg" alt="" style="left:1.33px;top:40.7px;width:257.6px;height:249.1px">
-      <img class="a ev-man" src="img/ev-man.webp" alt="" style="left:0;top:0;width:259.7px;height:291.7px">
-      <img class="a ev-bubble" src="img/ev-bubble.webp" alt="" style="left:6.6px;top:20.8px;width:171.3px;height:208.9px">
-      <img class="a" src="img/ev-shtrihi.webp" alt="" style="left:-50px;top:250px;width:24px;height:18px">
+      <img loading="lazy" class="a ev-shadow" src="img/ev-shadow.jpg" alt="" style="left:1.33px;top:40.7px;width:257.6px;height:249.1px">
+      <img loading="lazy" class="a ev-man" src="img/ev-man.webp" alt="" style="left:0;top:0;width:259.7px;height:291.7px">
+      <img loading="lazy" class="a ev-bubble" src="img/ev-bubble.webp" alt="" style="left:6.6px;top:20.8px;width:171.3px;height:208.9px">
+      <img loading="lazy" class="a" src="img/ev-shtrihi.webp" alt="" style="left:-50px;top:250px;width:24px;height:18px">
     </div>
     <div class="m-panel sched" data-sched="mob">
       <div class="seg" role="group" aria-label="Быстрый выбор дня"><button type="button" class="on" data-q="today" aria-pressed="true">Сегодня</button><button type="button" data-q="weekend" aria-pressed="false">Выходные</button></div>
@@ -869,24 +893,24 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
     </div>
     <div class="m-btnrow"><a class="btn btn-48" href="#">МЕНЮ</a></div>
     <div class="m-kitchen-ph">
-      <img src="img/m-kitchen-girl.jpg" alt="" class="reveal-r">
-      <img src="img/kitchen-tasty.webp" alt="" class="scr" style="left:20px;top:4px;width:180px;height:60px">
+      <img loading="lazy" src="img/m-kitchen-girl.jpg" alt="" class="reveal-r">
+      <img loading="lazy" src="img/kitchen-tasty.webp" alt="" class="scr" style="left:20px;top:4px;width:180px;height:60px">
     </div>
   </section>
   <section class="m-sec m-team">
-    <img class="a m-edge" src="img/m-team-edge.webp" alt="" style="top:-60px;height:92px">
+    <img loading="lazy" class="a m-edge" src="img/m-team-edge.webp" alt="" style="top:-60px;height:92px">
     <div class="m-pad c">
       <h2 class="m-h m-h40">НЕ ВСЕ ГЕРОИ НОСЯТ ПЛАЩИ</h2>
-      <div class="m-strings"><img src="img/team-strings.webp" alt="" class="scr"></div>
+      <div class="m-strings"><img loading="lazy" src="img/team-strings.webp" alt="" class="scr"></div>
       <p class="m-sub">Знакомься, это команда HEROES! Они разные, но объединяет их одно. Они умеют быть собой на полную катушку – и помогают делать это другим.</p>
     </div>
     <div class="m-heroes scroller">
-      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-prof.webp" alt="" style="left:0;top:0;width:148px;height:236px"><b>PROFESOR XXL<span class="hplus" aria-hidden="true"></span></b></div>
-      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-lady.webp" alt="" style="left:0;top:0;width:148px;height:232px"><b>LADY HOT SHOT<span class="hplus" aria-hidden="true"></span></b></div>
-      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-pink.webp" alt="" style="left:0;top:0;width:148px;height:232px"><b>PINKPUNISHER<span class="hplus" aria-hidden="true"></span></b></div>
-      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-gmilf.webp" alt="" style="left:0;top:0;width:148px;height:232px"><b>GMILF<span class="hplus" aria-hidden="true"></span></b></div>
-      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-vergin.webp" alt="" style="left:-5px;top:0;width:158px;height:232px"><b>VERGIN MAN<span class="hplus" aria-hidden="true"></span></b></div>
-      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img src="img/hero-bad.webp" alt="" style="left:-11px;top:0;width:196px;height:236px"><b>BAD MAN<span class="hplus" aria-hidden="true"></span></b></div>
+      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-prof.webp" alt="" style="left:0;top:0;width:148px;height:236px"><b>PROFESOR XXL<span class="hplus" aria-hidden="true"></span></b></div>
+      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-lady.webp" alt="" style="left:0;top:0;width:148px;height:232px"><b>LADY HOT SHOT<span class="hplus" aria-hidden="true"></span></b></div>
+      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-pink.webp" alt="" style="left:0;top:0;width:148px;height:232px"><b>PINKPUNISHER<span class="hplus" aria-hidden="true"></span></b></div>
+      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-gmilf.webp" alt="" style="left:0;top:0;width:148px;height:232px"><b>GMILF<span class="hplus" aria-hidden="true"></span></b></div>
+      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-vergin.webp" alt="" style="left:-5px;top:0;width:158px;height:232px"><b>VERGIN MAN<span class="hplus" aria-hidden="true"></span></b></div>
+      <div class="hcard" role="button" tabindex="0" aria-haspopup="dialog"><img loading="lazy" src="img/hero-bad.webp" alt="" style="left:-11px;top:0;width:196px;height:236px"><b>BAD MAN<span class="hplus" aria-hidden="true"></span></b></div>
     </div>
     <div class="m-btnrow"><a class="btn btn-48" href="#">ВСЕ ГЕРОИ</a></div>
   </section>
@@ -897,24 +921,24 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       <p class="m-sub">Хочешь прочувствовать настроение HEROES? Приобретай наш мерч и становись частью шайки супергероев!</p>
     </div>
     <div class="m-merch-man">
-      <img src="img/merch-man.jpg" alt="" class="reveal-r">
-      <img class="a scr otd" src="img/merch-otdelno.webp" alt="" style="left:-56px;top:144px;width:120px;height:112px">
+      <img loading="lazy" src="img/merch-man.jpg" alt="" class="reveal-r">
+      <img loading="lazy" class="a scr otd" src="img/merch-otdelno.webp" alt="" style="left:-56px;top:144px;width:120px;height:112px">
       <div class="m-promo"><p class="promo-n">ПЛАЩ-полотенце</p><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div>
     </div>
     <div class="m-prods ring" aria-roledescription="карусель">
-      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
-      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 01</span><div class="pph"><img loading="lazy" src="img/prod-cap.webp" alt=""></div><b>СПОРТ ПИВ КАП</b><i>Твой самый приятный подход</i><p class="price"><span class="pn">199</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 02</span><div class="pph"><img loading="lazy" src="img/prod-wallet.webp" alt=""></div><b>КОШЕЛЁК</b><i>Надёжная защита ваших средств</i><p class="price"><span class="pn">399</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 03</span><div class="pph"><img loading="lazy" src="img/prod-pong.webp" alt=""></div><b>ПИНГ АЛКО ПОНГ</b><i>Или как пронести алкоголь куда угодно</i><p class="price"><span class="pn">59</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 04</span><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
+      <div class="slot"><div class="pcard"><span class="pno">№ 05</span><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
     </div>
   </section>
   <section class="m-sec m-dark m-gallery">
     <div class="a" style="left:0;right:0;top:0;height:24px;background:linear-gradient(#fff,rgba(255,255,255,0))"></div>
-    <img class="a m-edge" src="img/m-gal-edge.webp" alt="" style="top:-72px;height:130px">
+    <img loading="lazy" class="a m-edge" src="img/m-gal-edge.webp" alt="" style="top:-72px;height:130px">
     <div class="m-pad"><h2 class="m-h m-h32" style="color:#FEDE18">СТЫДНО, ЧТО ХОЧЕТСЯ ПОВТОРИТЬ</h2></div>
     <div class="m-gal scroller">
-      <img src="img/gal-1.jpg" alt=""><img src="img/gal-2.jpg" alt=""><img src="img/gal-3.jpg" alt=""><img src="img/gal-4.jpg" alt=""><img src="img/gal-5.jpg" alt="">
+      <img loading="lazy" src="img/gal-1.jpg" alt=""><img loading="lazy" src="img/gal-2.jpg" alt=""><img loading="lazy" src="img/gal-3.jpg" alt=""><img loading="lazy" src="img/gal-4.jpg" alt=""><img loading="lazy" src="img/gal-5.jpg" alt="">
     </div>
     <div class="m-pad m-gal-link"><a href="#">Перейти в галерею<svg width="12" height="24" viewBox="0 0 12 24"><path d="M3 7L8 12L3 17" fill="none" stroke="#FEDE18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </section>
@@ -923,10 +947,10 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       <p class="a scr dare" style="left:0;right:0;top:-12px">НЕ НАЖИМАЙ.<br>ТЫ ЖЕ ВЗРОСЛЫЙ.</p>
       <button type="button" class="redbtn a" data-play style="left:calc(50% - 84px);top:92px;width:168px;height:220px" aria-label="Красная кнопка">
         <span class="rglow" style="left:12px;top:204px;width:144px;height:18px"></span>
-        <img src="img/red-btn.webp" alt="" style="left:0;top:3px;width:167px;height:211px">
+        <img loading="lazy" src="img/red-btn.webp" alt="" style="left:0;top:3px;width:167px;height:211px">
       </button>
-      <img class="a" src="img/foot-arrow.webp" alt="" style="left:calc(50% + 87px);top:53px;width:66px;height:106px">
-      <img class="a" src="img/foot-sparks.webp" alt="" style="left:calc(50% - 127px);top:232px;width:72px;height:70px">
+      <img loading="lazy" class="a" src="img/foot-arrow.webp" alt="" style="left:calc(50% + 87px);top:53px;width:66px;height:106px">
+      <img loading="lazy" class="a" src="img/foot-sparks.webp" alt="" style="left:calc(50% - 127px);top:232px;width:72px;height:70px">
     </div>
     <div class="m-fgrid">
       <div class="fcol">
@@ -943,26 +967,26 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
         <p class="ft">КОНТАКТЫ</p>
         <p class="fadr">ТРК Minsk City Mall, г.&nbsp;Минск, ул.&nbsp;Толстого,&nbsp;1.</p>
         <a class="fphone" href="#">+375333HEROES</a>
-        <div class="fsoc"><a href="#" aria-label="Instagram"><img src="img/insta.svg" alt="" width="28" height="28"></a><a href="#" aria-label="Telegram"><img src="img/tg.svg" alt="" width="26" height="23"></a></div>
+        <div class="fsoc"><a href="#" aria-label="Instagram"><img loading="lazy" src="img/insta.svg" alt="" width="28" height="28"></a><a href="#" aria-label="Telegram"><img loading="lazy" src="img/tg.svg" alt="" width="26" height="23"></a></div>
       </div>
       <div class="fcol fdocs">
         <a href="#">Политика конфиденциальности</a><a href="#">Условия использования</a><a href="#">Правила посещения бара</a>
         <p class="fcopy">© 2026 HEROES.<br>Все права защищены.</p>
-        <img src="img/geroyami.webp" alt="" class="scr" style="position:relative;top:-4px;width:159px;height:60px">
+        <img loading="lazy" src="img/geroyami.webp" alt="" class="scr" style="position:relative;top:-4px;width:159px;height:60px">
       </div>
     </div>
-    <img class="m-flogo" src="img/logo.svg" alt="HEROES">
+    <img loading="lazy" class="m-flogo" src="img/logo.svg" alt="HEROES">
   </footer>
 </div>
 <div class="m-menu" id="m-menu" hidden>
   <div class="m-hdr">
     <div class="m-lang"><span class="on">RU</span><span>EN</span></div>
-    <span class="m-logo"><img src="img/logo.svg" alt="HEROES"></span>
+    <span class="m-logo"><img loading="lazy" src="img/logo.svg" alt="HEROES"></span>
     <button type="button" class="xbtn" aria-label="Закрыть меню" data-menu-close><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="#8A8A8A" stroke-width="3" stroke-linecap="round"/></svg></button>
   </div>
   <nav class="m-menu-nav">
     <a href="#games" data-go="games">ИГРЫ</a><a href="#events" data-go="events">СОБЫТИЯ</a><a href="#kitchen" data-go="kitchen">КУХНЯ И БАР</a><a href="#merch" data-go="merch">МЕРЧ</a><a href="#contacts" data-go="contacts">КОНТАКТЫ</a>
-    <img class="nav-oval" src="img/oval-m-menu.svg" alt="" width="188" height="44">
+    <img loading="lazy" class="nav-oval" src="img/oval-m-menu.svg" alt="" width="188" height="44">
   </nav>
   <div class="m-menu-bars">
     <button type="button" class="m-bars-h" aria-expanded="false">БАРЫ В МИНСКЕ<svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 9L12 15L18 9" stroke="#FEDE18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -979,16 +1003,16 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
     <button type="button" class="xbtn pop-x" aria-label="Закрыть" data-pop-close><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="#8A8A8A" stroke-width="3" stroke-linecap="round"/></svg></button>
     <div class="pv pv-play">
       <span class="glow g1"></span><span class="glow g2"></span>
-      <img class="pop-bad" src="img/pop-bad.webp" alt="">
+      <img loading="lazy" class="pop-bad" src="img/pop-bad.webp" alt="">
       <div class="pop-txt"><h3 id="pop-t">МЫ ТОЖЕ В ТЕБЯ<br>НЕ ВЕРИЛИ.</h3><p>Поймай <span class="red">333</span>.</p></div>
       <div class="timer" aria-live="off"></div>
-      <button type="button" class="redbtn pop-red" data-stop aria-label="Остановить таймер"><span class="rglow"></span><img src="img/red-btn.webp" alt=""></button>
-      <img class="pop-igrai d-only" src="img/pop-igrai.webp" alt="">
-      <img class="pop-igrai m-only" src="img/m-pop-igrai.webp" alt="">
-      <img class="pop-arrow m-only" src="img/m-pop-arrow.webp" alt="">
+      <button type="button" class="redbtn pop-red" data-stop aria-label="Остановить таймер"><span class="rglow"></span><img loading="lazy" src="img/red-btn.webp" alt=""></button>
+      <img loading="lazy" class="pop-igrai d-only" src="img/pop-igrai.webp" alt="">
+      <img loading="lazy" class="pop-igrai m-only" src="img/m-pop-igrai.webp" alt="">
+      <img loading="lazy" class="pop-arrow m-only" src="img/m-pop-arrow.webp" alt="">
     </div>
         <div class="pv pv-hero" hidden>
-      <img class="ph-img" src="img/hero-lady.webp" alt="">
+      <img loading="lazy" class="ph-img" src="img/hero-lady.webp" alt="">
       <div class="ph-txt">
         <p class="ph-name">LADY HOT SHOT</p>
         <h3 id="pop-h">«РЕПЛИКА<br>ГЕРОЯ»</h3>
@@ -998,19 +1022,19 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
       </div>
     </div>
     <div class="pv pv-win" hidden>
-      <img class="pop-cape d-only" src="img/pop-cape.jpg" alt="">
-      <img class="pop-cape m-only" src="img/m-pop-cape.jpg" alt="">
+      <img loading="lazy" class="pop-cape d-only" src="img/pop-cape.jpg" alt="">
+      <img loading="lazy" class="pop-cape m-only" src="img/m-pop-cape.jpg" alt="">
       <div class="pop-txt"><h3>ОТЛИЧНО!</h3><p>Лови промокод на 10% скидку<br class="d-only"> в&nbsp;любую игровую зону</p></div>
       <button type="button" class="promo" data-copy="HEROES26" aria-label="Скопировать промокод HEROES26"><span class="promo-l">промокод 10%</span><span class="promo-c">HEROES26</span></button>
     </div>
     <div class="pv pv-lose" hidden>
       <span class="glow g1"></span><span class="glow g2"></span>
-      <img class="pop-bad" src="img/pop-bad.webp" alt="">
+      <img loading="lazy" class="pop-bad" src="img/pop-bad.webp" alt="">
       <div class="pop-txt"><h3>ЗАГОЛОВОК</h3><p>Текст для гостя, который не поймал 333 – НЕ&nbsp;ЗАДАНО</p></div>
       <div class="timer" aria-live="off"></div>
-      <button type="button" class="redbtn pop-red" data-retry aria-label="Сыграть ещё раз"><span class="rglow"></span><img src="img/red-btn.webp" alt=""></button>
-      <img class="pop-igrai m-only" src="img/m-pop-igrai.webp" alt="">
-      <img class="pop-arrow m-only" src="img/m-pop-arrow.webp" alt="">
+      <button type="button" class="redbtn pop-red" data-retry aria-label="Сыграть ещё раз"><span class="rglow"></span><img loading="lazy" src="img/red-btn.webp" alt=""></button>
+      <img loading="lazy" class="pop-igrai m-only" src="img/m-pop-igrai.webp" alt="">
+      <img loading="lazy" class="pop-arrow m-only" src="img/m-pop-arrow.webp" alt="">
     </div>
   </div>
 </div>
@@ -1021,23 +1045,7 @@ btns.forEach(function(b,i){b.addEventListener('click',function(){
   btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
   if(window.ScrollTrigger)ScrollTrigger.refresh();
 });});
-document.querySelectorAll('.hero-w').forEach(function(w){
-  var v=w.querySelector('video'),i=w.querySelector('img'),seen=false;v.muted=true;
-  function live(){if(!v.classList.contains('on')&&i.getAttribute('src')!==i.dataset.live)i.src=i.dataset.live;}
-  function go(){
-    if(!seen||document.hidden){v.pause();return;}
-    if(!v.getAttribute('src')){v.src=v.dataset.src;setTimeout(live,3000);}
-    if(!v.paused)return;
-    var p=v.play();if(p)p.catch(function(e){if(e.name!=='AbortError')live();});
-  }
-  function off(){if(seen&&!document.hidden){v.classList.remove('on');live();}}
-  v.addEventListener('playing',function(){v.classList.add('on');});
-  v.addEventListener('pause',off);v.addEventListener('waiting',off);v.addEventListener('error',off);
-  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(w);
-  else{seen=w.offsetWidth>0;go();}
-  document.addEventListener('visibilitychange',go);
-  ['touchend','click','keydown'].forEach(function(t){document.addEventListener(t,go,{passive:true});});
-});})();</script>
+})();</script>
 <script>
 window.LED_GRIDS = {"desk": {"cols": 179, "rows": 25, "bits": ["00111111100000011111111100000000111111100000011111001111100111110000000000001111000111100001111111110000000000000011111000000000001111110000111111111111000111111111000011111111000", "01111111110000011111111110000001111111110000011111001111100111110000000000001111101111100001111111111000000000000011111000000000001111110000111111111111000111111111000111111111100", "11111111111000011111111111000001111111111000011111001111100111110000000000001111101111100001111111111100000000000011111000000000011111110000111111111111000111111111000111111111110", "11111111111000011111111111000011111111111100011111001111100111110000000000001111101111100001111111111100000000000011111000000000011111110000111111111111000111111111000111111111110", "11111011111000011111011111000011111001111100011111001111100111110000000000001111101111100001111101111100000000000011111000000000011111110000000111111000000111110000000111110011111", "11111001111000011111011111000011111001111100011111001111100111100000000000001111101111100001111100111100000000000011111000000000011111110000000011111000000111100000000111110011111", "11111001111000011111011111000011111001111100001111001111100111100000000000001111101111100001111100111110000000000011111000000000011111111000000011111000000111100000000111110011111", "11111001111000011111011111000011111001111100001111011111110111100000000000001111101111100001111100111110000000000011111000000000011111111000000011111000000111100000000111110011111", "11111001111000011111011111000011111001111100001111111111111111100000000000001111101111100001111100111110000000000011111000000000111111111000000011111000000111100000000111110011111", "11111000000000011111011111000011111001111100001111111111111111100000000000001111101111100001111100111110000000000011111000000000111111111000000011111000000111110000000111110011111", "11111000000000011111011111000011111001111100001111111111111111100000000000001111101111100001111100111110000000000011111000000000111111111000000011111000000111111110000111110011111", "11111011111000011111011111000011111001111100001111111111111111100000000000001111101111100001111100111100000000000011111000000000111111111000000011111000000111111111000111110111111", "11111111111000011111111111000011111001111100001111111111111111100000000000001111101111100001111101111100000000000011111000000000111111111100000011111000000111111111000111111111110", "11111111111000011111111110000011111001111100001111111101111111000000000000001111101111100001111111111100000000000011111000000000111101111100000011111000000111111111000111111111110", "11111111111000011111111110000011111001111100000111111101111111000000000000001111101111100001111111111000000000000011111000000000111101111100000011111000000111110000000111111111100", "11111011111000011111111110000011111001111100000111111101111111000000000000001111101111100001111111111000000000000011111000000001111101111100000011111000000111100000000111111111100", "11111001111000011111111110000011111001111100000111111101111111000000000000001111101111100001111111100000000000000011111000000001111111111100000011111000000111100000000111111111100", "11111001111000011111111110000011111001111100000111111101111111000000000000001111101111100001111100000000000000000011111000000001111111111100000011111000000111100000000111110111110", "11111001111000011111011110000011111001111100000111111101111111000000000000001111101111100001111100000000000000000011111000000001111111111100000011111000000111100000000111110111110", "11111001111000011111011111000011111001111100000111111101111111000000000000001111101111100001111100000000000000000011111000000001111111111110000011111000000111100000000111110111110", "11111001111000011111011111000011111001111100000111111000111111000000000000001111101111100001111100000000000000000011111100000001111000111110000011111000000111110000000111110011111", "11111111111000011111011111000011111111111100000011111000111110000000000000001111111111100001111100000000000000000011111111110011111000111110000011111000000111111111000111110011111", "11111111111000011111001111100001111111111000000011111000111110000000000000001111111111100001111100000000000000000011111111110011111000111110000011111000000111111111000111110011111", "01111111111000011111001111100001111111110000000011111000111110000000000000000111111111000001111100000000000000000011111111110011111000111110000011111000000111111111000111110011111", "00111111100000011111001111100000011111100000000011111000111110000000000000000011111110000001111100000000000000000011111111110011111000011110000011110000000111111111000011110001111"]}, "mob": {"cols": 106, "rows": 14, "bits": ["0111110001111100000111110001100110011000000001100110001111100000000011000000011100011111110011111001111110", "1111110001111110001111110001100110011000000001100110001111110000000011000000011110011111110011111001111111", "1110110001101110001100111001101111011000000001100110001110110000000011000000011110000111000011100001110111", "1100110001101110001100111001111111111000000001100110001110110000000011000000111110000111000011000001110111", "1100110001100110001100111001111111111000000001100110001110110000000011000000111110000111000011000001110111", "1100000001101110001100111001111111111000000001100110001110110000000011000000111110000111000011100001110111", "1101110001111110001100111001111111111000000001100110001110110000000011000000111110000111000011111001110111", "1101110001111100001100111001111111111000000001100110001111110000000011000000110110000111000011111001111110", "1101110001111100001100111000111111110000000001100110001111100000000011000000110111000111000011000001111110", "1100110001101100001100111000111111110000000001100110001110000000000011000001111111000111000011000001111110", "1100110001101110001100111000111001110000000001100110001110000000000011000001111111000111000011000001110110", "1110110001101110001100110000111001110000000001110110001110000000000011100001110111000111000011100001110111", "1111110001101110001111110000111001110000000001111110001110000000000011111001110111000111000011111001110111", "0111110001100110000111100000111001110000000000111110001110000000000011111001110011000111000011111001110111"]}};
 </script>
@@ -2025,7 +2033,6 @@ window.LED_GRIDS = {"desk": {"cols": 179, "rows": 25, "bits": ["0011111110000001
   function intro() {
     var tl = gsap.timeline();
     var media = HERO_MEDIA();
-    tl.fromTo(media, { opacity: 0 }, { opacity: 1, duration: D.base, ease: E.soft, clearProps: 'opacity' }, 0);
     tl.fromTo(media, { scale: 1.08 }, { scale: 1, duration: D.hero, ease: E.long, clearProps: 'transform' }, 0);
     var hdr = M ? $$('.m-hdr > *', mob) : $$('.d-hdr > :not(.d-bars)', desk);
     tl.fromTo(hdr, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: D.base, ease: E.main, stagger: 0.05, clearProps: 'transform,opacity' }, 0.15);
