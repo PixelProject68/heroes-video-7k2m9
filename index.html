@@ -512,6 +512,9 @@ ul{list-style:none}
 .d-prods.ring{-webkit-mask-image:linear-gradient(90deg,transparent 216px,#000 240px,#000 1680px,transparent 1704px);mask-image:linear-gradient(90deg,transparent 216px,#000 240px,#000 1680px,transparent 1704px)} 
 .d-merch>.reveal-r{-webkit-mask-image:linear-gradient(#000 1000px,transparent 1080px);mask-image:linear-gradient(#000 1000px,transparent 1080px)}
 .d-prods.ring .slot{left:240px}
+.carr.ov{width:116px;height:102px;border-radius:51px;background:#000}
+.carr.ov:hover,.carr.ov:active{background:#1C1C1C}
+.carr.ov:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
 .d-prods.ring .slot:not(.cur){cursor:grab}
 @media (hover:hover){.d-prods.ring .slot:hover .pph img{transform:translateY(-12px) scale(1.08) rotate(-4deg)}}
 .hcard{cursor:pointer}
@@ -602,7 +605,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 </div>
 <script>
 fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
-  if(t&&t!=='v291818'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+  if(t&&t!=='v291828'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
 function heroW(w){
   var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
   function on(){return v.classList.contains('on');}
@@ -752,8 +755,8 @@ function heroW(w){
       <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-flask.webp" alt=""></div><b>ФЛЯГА</b><i>Эликсир суперсилы<br>всегда с тобой</i><p class="price"><span class="pn">259</span><span class="pc">BYN</span></p></div></div>
       <div class="slot"><div class="pcard"><div class="pph"><img loading="lazy" src="img/prod-socks.webp" alt=""></div><b>НОСКИ</b><i>Жёлтые, как<br>наш логотип</i><p class="price"><span class="pn">25</span><span class="pc">BYN</span></p></div></div>
     </div>
-    <button type="button" class="carr a" data-step="-1" aria-label="Назад" style="left:220px;top:1124px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M22 14L16 20L22 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button type="button" class="carr a" data-step="1" aria-label="Вперёд" style="left:1660px;top:1124px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M18 14L24 20L18 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="carr ov a" data-step="-1" aria-label="Назад" style="left:182px;top:1036px"><svg width="116" height="102" viewBox="0 0 116 102"><path transform="translate(68 38) scale(-1 1)" d="M21.82 10.38C23.82 11.53 23.82 14.42 21.82 15.58L4.5 25.55C2.5 26.7 0 25.26 0 22.95V3C0 .7 2.5 -.75 4.5 .4Z" fill="#FEDE18"/></svg></button>
+    <button type="button" class="carr ov a" data-step="1" aria-label="Вперёд" style="left:1622px;top:1036px"><svg width="116" height="102" viewBox="0 0 116 102"><path transform="translate(48 38)" d="M21.82 10.38C23.82 11.53 23.82 14.42 21.82 15.58L4.5 25.55C2.5 26.7 0 25.26 0 22.95V3C0 .7 2.5 -.75 4.5 .4Z" fill="#FEDE18"/></svg></button>
   </section>
   <section class="d-sec d-gallery">
     <div class="a" style="left:0;top:0;width:1920px;height:40px;background:linear-gradient(#fff,rgba(255,255,255,0))"></div>
