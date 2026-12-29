@@ -512,8 +512,8 @@ ul{list-style:none}
 .ev.main.mute .ev-cap,.ev.main.mute .ev-tx{opacity:.48}
 .pcard,.pcard.hot{box-shadow:none;border:4px solid #000}
 .pno{position:absolute;left:16px;top:16px;z-index:2;font-family:var(--hd);font-weight:700;font-size:48px;line-height:40px}
-.pph{width:100%;height:380px;padding:44px 0 0}
-.pcard b{margin-top:16px}
+.pph{width:100%;height:360px;padding:40px 20px 12px}
+.pcard b{margin-top:36px}
 .d-merch>.reveal-r{-webkit-mask-image:linear-gradient(#000 1080px,transparent 1140px);mask-image:linear-gradient(#000 1080px,transparent 1140px)}
 .d-prods.ring{height:696px}
 .d-prods.ring .slot,.d-prods.ring .pcard{height:560px}
@@ -521,9 +521,9 @@ ul{list-style:none}
 .m-prods.ring{height:352px}
 .m-prods.ring .slot,.m-prods.ring .pcard{height:312px}
 .m-prods.ring .pcard{border-width:2px;padding-bottom:12px;border-radius:16px}
-.m-prods.ring .pph{height:212px;padding:28px 0 0}
+.m-prods.ring .pph{height:200px;padding:28px 12px 8px}
 .m-prods .pno{left:12px;top:12px;font-size:28px;line-height:24px}
-.m-prods .pcard b{margin-top:12px}
+.m-prods .pcard b{margin-top:24px}
 .m-prods.ring .price{position:relative;top:2px} 
 .hcard{cursor:pointer}
 .hslot.edge .hcard{cursor:inherit}
@@ -613,7 +613,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 </div>
 <script>
 fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
-  if(t&&t!=='v291801'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+  if(t&&t!=='v291804'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
 function heroW(w){
   var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
   function on(){return v.classList.contains('on');}
