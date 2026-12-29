@@ -619,7 +619,7 @@ html.mo .d-heroes,html.mo .m-heroes{isolation:isolate}
 </div>
 <script>
 fetch('v.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();
-  if(t&&t!=='v291757'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
+  if(t&&t!=='v291759'&&location.search!=='?'+t)location.replace(location.pathname+'?'+t);}).catch(function(){});
 function heroW(w){
   var v=w.querySelector('video'),c=w.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height,seen=false,begun=false,a=[],f=0;v.muted=true;
   function on(){return v.classList.contains('on');}
@@ -1039,6 +1039,8 @@ function heroW(w){
   </div>
 </div>
 <script>(function(){
+addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('#mob img,#desk img').forEach(function(i){
+  if(i.closest('#mob,#desk').offsetWidth)i.loading='eager';});},1500);});
 var root=document.documentElement,btns=[].slice.call(document.querySelectorAll('.vsw button'));
 btns.forEach(function(b,i){b.addEventListener('click',function(){
   root.classList.add('sw');root.classList.toggle('no-text',i===1);
